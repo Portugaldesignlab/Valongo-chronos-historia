@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronos de Valongo · Historical Chronicle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --ink: #1a1208;
+      --parchment: #f4ede0;
+      --aged: #e8dcc8;
+      --gold: #c9922a;
+      --gold-light: #e8b84b;
+      --rust: #8b3a1a;
+      --slate: #3d4a5c;
+      --slate-light: #5a6e87;
+      --cream: #faf6ee;
+      --azul: #1e3a5f;
+      --azul-tile: #2657a0;
+      --muted: #7a6a52;
+      --border: rgba(201,146,42,0.3);
+      /* Party colors */
+      --ps: #e0343e;
+      --psd: #ff6600;
+      --cdu: #cc2222;
+      --be: #840f0f;
+      --chega: #1a2d6b;
+      --mono: #7a6a52;
+      --estadonovo: #2e5c2e;
+      --junta: #444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--ink);
+      color: var(--parchment);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(38,87,160,0.04) 0px, rgba(38,87,160,0.04) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(-45deg, rgba(38,87,160,0.04) 0px, rgba(38,87,160,0.04) 1px, transparent 1px, transparent 40px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── LANGUAGE SWITCHER ─── */
+    .lang-bar {
+      position: fixed;
+      top: 1.2rem;
+      right: 2rem;
+      z-index: 200;
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .lang-btn {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid rgba(201,146,42,0.35);
+      background: rgba(26,18,8,0.9);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.25s;
+      border-radius: 1px;
+      text-transform: uppercase;
+    }
+    .lang-btn:hover, .lang-btn.active {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,146,42,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 80% 70%, rgba(30,58,95,0.4) 0%, transparent 60%);
+      z-index: 0;
+    }
+    .hero-tile { position: absolute; width: 180px; height: 180px; opacity: 0.15; }
+    .hero-tile svg { width: 100%; height: 100%; }
+    .hero-tile--tl { top: 2rem; left: 2rem; }
+    .hero-tile--tr { top: 2rem; right: 2rem; transform: scaleX(-1); }
+    .hero-tile--bl { bottom: 2rem; left: 2rem; transform: scaleY(-1); }
+    .hero-tile--br { bottom: 2rem; right: 2rem; transform: scale(-1,-1); }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--parchment);
+      margin-bottom: 0.3rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.4s;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.75rem, 2vw, 1rem);
+      letter-spacing: 0.2em;
+      color: var(--slate-light);
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.6s;
+    }
+    .hero-description {
+      font-size: 1.15rem;
+      color: rgba(244,237,224,0.75);
+      max-width: 560px;
+      margin: 0 auto 3rem;
+      font-style: italic;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.8s;
+    }
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1s;
+    }
+    .hero-divider .ln { height: 1px; width: 80px; background: linear-gradient(to right, transparent, var(--gold)); display: block; }
+    .hero-divider .ln-r { background: linear-gradient(to left, transparent, var(--gold)); }
+    .hero-divider .orn { color: var(--gold); }
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0; animation: fadeUp 1s ease forwards 1.4s;
+    }
+    .scroll-hint p { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.25em; color: var(--muted); }
+    .scroll-arrow { width: 20px; height: 30px; border: 1px solid var(--gold); border-radius: 10px; position: relative; }
+    .scroll-arrow::after {
+      content: ''; position: absolute; width: 4px; height: 4px; background: var(--gold);
+      border-radius: 50%; left: 50%; top: 6px; transform: translateX(-50%);
+      animation: scrollBounce 1.8s infinite;
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: rgba(201,146,42,0.08);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex; justify-content: center; gap: 5rem; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .stat { text-align: center; }
+    .stat-number { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 600; color: var(--gold); display: block; line-height: 1; }
+    .stat-label { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-top: 0.3rem; display: block; }
+
+    /* ─── SECTION ─── */
+    .era-header { text-align: center; padding: 5rem 2rem 2rem; position: relative; z-index: 1; }
+    .era-label { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.4em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 0.75rem; }
+    .era-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; color: var(--parchment); margin-bottom: 0.5rem; }
+    .era-years { font-family: 'Cinzel', serif; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.15em; }
+    .era-separator { text-align: center; padding: 4rem 2rem 1rem; position: relative; z-index: 1; }
+    .era-line { display: flex; align-items: center; max-width: 700px; margin: 0 auto 1.5rem; gap: 1.5rem; }
+    .era-line hr { flex: 1; border: none; height: 1px; background: var(--border); }
+    .era-line .era-ornament { color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; white-space: nowrap; }
+
+    /* ─── TIMELINE ─── */
+    .timeline { max-width: 1100px; margin: 0 auto; padding: 2rem 2rem 6rem; position: relative; z-index: 1; }
+    .timeline::before {
+      content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--border) 5%, var(--border) 95%, transparent);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: grid; grid-template-columns: 1fr 60px 1fr;
+      margin-bottom: 3rem;
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateY(0); }
+    .timeline-item:nth-child(odd) .card { grid-column: 1; }
+    .timeline-item:nth-child(odd) .timeline-center { grid-column: 2; }
+    .timeline-item:nth-child(odd) .timeline-spacer { grid-column: 3; }
+    .timeline-item:nth-child(even) .timeline-spacer { grid-column: 1; }
+    .timeline-item:nth-child(even) .timeline-center { grid-column: 2; }
+    .timeline-item:nth-child(even) .card { grid-column: 3; }
+    .timeline-center { display: flex; flex-direction: column; align-items: center; position: relative; }
+    .timeline-dot {
+      width: 14px; height: 14px; border-radius: 50%; background: var(--gold);
+      border: 2px solid var(--ink);
+      box-shadow: 0 0 0 3px rgba(201,146,42,0.25);
+      margin-top: 1.6rem; flex-shrink: 0; position: relative; z-index: 2;
+    }
+    .timeline-dot.major { width: 20px; height: 20px; box-shadow: 0 0 0 4px rgba(201,146,42,0.3), 0 0 20px rgba(201,146,42,0.2); }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: rgba(26,18,8,0.85); border: 1px solid rgba(201,146,42,0.2);
+      border-radius: 2px; padding: 1.8rem 2rem; position: relative;
+      backdrop-filter: blur(4px);
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover { border-color: rgba(201,146,42,0.55); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(201,146,42,0.07); }
+    .timeline-item:nth-child(odd) .card::after { content: ''; position: absolute; right: -31px; top: 2rem; width: 30px; height: 1px; background: var(--border); }
+    .timeline-item:nth-child(even) .card::after { content: ''; position: absolute; left: -31px; top: 2rem; width: 30px; height: 1px; background: var(--border); }
+    .card-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.25em;
+      text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 1px; margin-bottom: 0.9rem;
+    }
+    .badge-political  { background: rgba(30,58,95,0.5); color: #7aaed4; border: 1px solid rgba(122,174,212,0.3); }
+    .badge-industrial { background: rgba(80,40,10,0.5); color: #e0a060; border: 1px solid rgba(224,160,96,0.3); }
+    .badge-culture    { background: rgba(50,70,30,0.5); color: #90b870; border: 1px solid rgba(144,184,112,0.3); }
+    .badge-transport  { background: rgba(60,30,70,0.5); color: #c090d8; border: 1px solid rgba(192,144,216,0.3); }
+    .badge-society    { background: rgba(70,20,20,0.5); color: #d87878; border: 1px solid rgba(216,120,120,0.3); }
+    .badge-nature     { background: rgba(10,50,40,0.5); color: #60c8a8; border: 1px solid rgba(96,200,168,0.3); }
+    .badge-milestone  { background: rgba(100,80,0,0.5); color: var(--gold-light); border: 1px solid rgba(201,146,42,0.5); }
+    .card-year { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 0.4rem; letter-spacing: -0.02em; }
+    .card-year span { font-size: 1.1rem; font-weight: 300; color: var(--muted); }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--parchment); margin-bottom: 0.7rem; line-height: 1.3; }
+    .card-body { font-size: 0.95rem; color: rgba(244,237,224,0.72); line-height: 1.7; }
+    .card-body strong { color: rgba(244,237,224,0.92); font-weight: 500; }
+    .card-detail { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid rgba(201,146,42,0.15); font-size: 0.85rem; color: var(--muted); font-style: italic; }
+    .card-icon { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.4rem; opacity: 0.25; }
+    .card::before { content: ''; position: absolute; left: 0; top: 1rem; bottom: 1rem; width: 3px; border-radius: 2px; background: linear-gradient(to bottom, var(--gold), transparent); opacity: 0.5; }
+    .card.featured { border-color: rgba(201,146,42,0.45); background: rgba(40,28,12,0.9); }
+    .card.featured::before { opacity: 1; background: linear-gradient(to bottom, var(--gold), var(--gold-light)); }
+
+    /* ─── PARTY TAG ─── */
+    .party-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.2rem 0.6rem;
+      border-radius: 1px; margin-top: 0.8rem;
+      border: 1px solid; font-weight: 600;
+    }
+    .party-tag .party-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .pt-ps   { color: #ff9999; border-color: rgba(224,52,62,0.4); background: rgba(224,52,62,0.1); }
+    .pt-ps   .party-dot { background: #e0343e; }
+    .pt-psd  { color: #ffb380; border-color: rgba(255,102,0,0.4); background: rgba(255,102,0,0.1); }
+    .pt-psd  .party-dot { background: #ff6600; }
+    .pt-mono { color: #b8a890; border-color: rgba(122,106,82,0.4); background: rgba(122,106,82,0.1); }
+    .pt-mono .party-dot { background: #7a6a52; }
+    .pt-en   { color: #90c890; border-color: rgba(46,92,46,0.4); background: rgba(46,92,46,0.1); }
+    .pt-en   .party-dot { background: #2e5c2e; }
+    .pt-junta{ color: #aaaaaa; border-color: rgba(100,100,100,0.4); background: rgba(100,100,100,0.1); }
+    .pt-junta .party-dot { background: #888; }
+    .pt-rep  { color: #80b8e0; border-color: rgba(30,90,150,0.4); background: rgba(30,90,150,0.1); }
+    .pt-rep  .party-dot { background: #1e5a96; }
+
+    /* ─── POLITICAL DASHBOARD ─── */
+    .dashboard-section {
+      position: relative; z-index: 1;
+      background: rgba(10,8,4,0.7);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 5rem 0;
+    }
+    .dashboard-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .dashboard-header { text-align: center; margin-bottom: 4rem; }
+    .dashboard-header .era-label { display: block; margin-bottom: 0.75rem; }
+    .dashboard-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem); font-weight: 300; color: var(--parchment); margin-bottom: 0.5rem;
+    }
+    .dashboard-subtitle { font-size: 1rem; color: var(--muted); font-style: italic; }
+
+    /* Winner card */
+    .winner-section { margin-bottom: 3rem; }
+    .winner-card {
+      background: linear-gradient(135deg, rgba(40,28,12,0.95) 0%, rgba(26,18,8,0.9) 100%);
+      border: 1px solid var(--gold);
+      border-radius: 3px;
+      padding: 2.5rem 3rem;
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .winner-badge {
+      flex-shrink: 0;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(201,146,42,0.12);
+    }
+    .winner-badge .w-trophy { font-size: 2rem; display: block; }
+    .winner-badge .w-label { font-family: 'Cinzel', serif; font-size: 0.5rem; letter-spacing: 0.1em; color: var(--gold); }
+    .winner-info { flex: 1; min-width: 200px; }
+    .winner-party-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--parchment); }
+    .winner-party-full { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .winner-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .winner-stat { }
+    .winner-stat-n { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold); line-height: 1; }
+    .winner-stat-l { font-family: 'Cinzel', serif; font-size: 0.55rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; }
+    .winner-desc { flex: 2; min-width: 260px; font-size: 0.95rem; color: rgba(244,237,224,0.7); line-height: 1.7; border-left: 1px solid var(--border); padding-left: 2rem; }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .chart-card {
+      background: rgba(26,18,8,0.7);
+      border: 1px solid rgba(201,146,42,0.2);
+      border-radius: 2px;
+      padding: 2rem;
+    }
+    .chart-card.full { grid-column: 1 / -1; }
+    .chart-label {
+      font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.25em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 0.5rem; display: block;
+    }
+    .chart-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--parchment); margin-bottom: 1.5rem; }
+    .chart-canvas-wrap { position: relative; height: 280px; }
+    .chart-canvas-wrap.tall { height: 360px; }
+    .chart-canvas-wrap.xtra { height: 420px; }
+
+    /* Party rule timeline */
+    .rule-timeline { margin-bottom: 2.5rem; }
+    .rule-bar-wrap { margin-bottom: 1.2rem; }
+    .rule-bar-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem; }
+    .rule-bar-name { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .rule-bar-years { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--muted); }
+    .rule-bar-track { height: 10px; background: rgba(201,146,42,0.08); border-radius: 2px; overflow: hidden; }
+    .rule-bar-fill { height: 100%; border-radius: 2px; transition: width 1.2s cubic-bezier(0.16,1,0.3,1); }
+
+    /* Impact table */
+    .impact-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .impact-table th {
+      font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.2em;
+      color: var(--muted); text-transform: uppercase; text-align: left;
+      padding: 0.7rem 1rem; border-bottom: 1px solid var(--border);
+    }
+    .impact-table td { padding: 0.75rem 1rem; border-bottom: 1px solid rgba(201,146,42,0.08); vertical-align: middle; }
+    .impact-table tr:last-child td { border-bottom: none; }
+    .impact-score-bar { display: flex; align-items: center; gap: 0.75rem; }
+    .impact-bar-track { flex: 1; height: 6px; background: rgba(201,146,42,0.1); border-radius: 3px; }
+    .impact-bar-fill { height: 100%; border-radius: 3px; }
+    .impact-score-num { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); width: 30px; text-align: right; }
+    .party-chip {
+      display: inline-block; font-family: 'Cinzel', serif; font-size: 0.6rem;
+      letter-spacing: 0.1em; padding: 0.2rem 0.5rem; border-radius: 1px; font-weight: 700;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center; padding: 4rem 2rem 6rem; position: relative; z-index: 1; border-top: 1px solid var(--border);
+    }
+    footer .footer-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--muted); font-style: italic; margin-bottom: 1rem; }
+    footer p { font-size: 0.85rem; color: rgba(122,106,82,0.7); letter-spacing: 0.05em; }
+    footer .footer-ornament { font-size: 1.5rem; color: var(--gold); opacity: 0.5; margin-bottom: 1rem; display: block; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scrollBounce { 0% { transform: translateX(-50%) translateY(0); opacity: 1; } 100% { transform: translateX(-50%) translateY(14px); opacity: 0; } }
+
+    /* ─── i18n hide/show ─── */
+    [data-lang-en], [data-lang-pt], [data-lang-fr] { display: none; }
+    html[data-lang="en"] [data-lang-en] { display: revert; }
+    html[data-lang="pt"] [data-lang-pt] { display: revert; }
+    html[data-lang="fr"] [data-lang-fr] { display: revert; }
+    /* For elements that use data-t attribute (text swap via JS) */
+    
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .chart-card.full { grid-column: auto; }
+      .winner-card { flex-direction: column; gap: 1.5rem; }
+      .winner-desc { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 1.5rem; }
+    }
+    @media (max-width: 768px) {
+      .timeline::before { left: 20px; }
+      .timeline-item {
+        grid-template-columns: 40px 1fr !important;
+        grid-template-rows: auto; margin-bottom: 2rem;
+      }
+      .timeline-item .timeline-center { grid-column: 1 !important; grid-row: 1; }
+      .timeline-item .card { grid-column: 2 !important; grid-row: 1; }
+      .timeline-item .timeline-spacer { display: none !important; }
+      .timeline-item:nth-child(odd) .card::after,
+      .timeline-item:nth-child(even) .card::after { display: none; }
+      .card { padding: 1.3rem 1.4rem; }
+      .card-year { font-size: 2rem; }
+      .stats-bar { gap: 2.5rem; padding: 2rem; }
+      .lang-bar { top: auto; bottom: 1rem; right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LANGUAGE SWITCHER -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('pt')">PT</button>
+  <button class="lang-btn" onclick="setLang('fr')">FR</button>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <div class="hero-tile hero-tile--tl"><svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="180" fill="none" stroke="#2657a0" stroke-width="2"/><rect x="10" y="10" width="160" height="160" fill="none" stroke="#2657a0" stroke-width="1"/><circle cx="90" cy="90" r="50" fill="none" stroke="#2657a0" stroke-width="1.5"/><circle cx="90" cy="90" r="25" fill="none" stroke="#2657a0" stroke-width="1"/><line x1="10" y1="10" x2="170" y2="170" stroke="#2657a0" stroke-width="0.75"/><line x1="170" y1="10" x2="10" y2="170" stroke="#2657a0" stroke-width="0.75"/><rect x="65" y="65" width="50" height="50" fill="none" stroke="#c9922a" stroke-width="1" transform="rotate(45 90 90)"/></svg></div>
+  <div class="hero-tile hero-tile--tr"><svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="180" fill="none" stroke="#2657a0" stroke-width="2"/><rect x="10" y="10" width="160" height="160" fill="none" stroke="#2657a0" stroke-width="1"/><circle cx="90" cy="90" r="50" fill="none" stroke="#2657a0" stroke-width="1.5"/><circle cx="90" cy="90" r="25" fill="none" stroke="#2657a0" stroke-width="1"/><line x1="10" y1="10" x2="170" y2="170" stroke="#2657a0" stroke-width="0.75"/><line x1="170" y1="10" x2="10" y2="170" stroke="#2657a0" stroke-width="0.75"/><rect x="65" y="65" width="50" height="50" fill="none" stroke="#c9922a" stroke-width="1" transform="rotate(45 90 90)"/></svg></div>
+  <div class="hero-tile hero-tile--bl"><svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="180" fill="none" stroke="#2657a0" stroke-width="2"/><rect x="10" y="10" width="160" height="160" fill="none" stroke="#2657a0" stroke-width="1"/><circle cx="90" cy="90" r="50" fill="none" stroke="#2657a0" stroke-width="1.5"/><circle cx="90" cy="90" r="25" fill="none" stroke="#2657a0" stroke-width="1"/><line x1="10" y1="10" x2="170" y2="170" stroke="#2657a0" stroke-width="0.75"/><line x1="170" y1="10" x2="10" y2="170" stroke="#2657a0" stroke-width="0.75"/><rect x="65" y="65" width="50" height="50" fill="none" stroke="#c9922a" stroke-width="1" transform="rotate(45 90 90)"/></svg></div>
+  <div class="hero-tile hero-tile--br"><svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="180" fill="none" stroke="#2657a0" stroke-width="2"/><rect x="10" y="10" width="160" height="160" fill="none" stroke="#2657a0" stroke-width="1"/><circle cx="90" cy="90" r="50" fill="none" stroke="#2657a0" stroke-width="1.5"/><circle cx="90" cy="90" r="25" fill="none" stroke="#2657a0" stroke-width="1"/><line x1="10" y1="10" x2="170" y2="170" stroke="#2657a0" stroke-width="0.75"/><line x1="170" y1="10" x2="10" y2="170" stroke="#2657a0" stroke-width="0.75"/><rect x="65" y="65" width="50" height="50" fill="none" stroke="#c9922a" stroke-width="1" transform="rotate(45 90 90)"/></svg></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">
+      <span data-lang-en>Chronos de Valongo · Portugal</span>
+      <span data-lang-pt>Chronos de Valongo · Portugal</span>
+      <span data-lang-fr>Chronos de Valongo · Portugal</span>
+    </p>
+    <h1 class="hero-title"><em>Valongo</em></h1>
+    <p class="hero-subtitle">
+      <span data-lang-en>A Chronicle of Two Hundred Years · Porto District · Portugal</span>
+      <span data-lang-pt>Uma Crónica de Dois Séculos · Distrito do Porto · Portugal</span>
+      <span data-lang-fr>Une Chronique de Deux Siècles · District de Porto · Portugal</span>
+    </p>
+    <div class="hero-divider"><span class="ln"></span><span class="orn">⸻</span><span class="ln ln-r"></span></div>
+    <p class="hero-description">
+      <span data-lang-en>From Roman gold mines to a European Green Leaf city — the complete milestones of Valongo, forged by industry, faith, bread, and slate, nestled in the mountains north of Porto.</span>
+      <span data-lang-pt>Das minas de ouro romanas à cidade Folha Verde Europeia — os marcos históricos completos de Valongo, forjada pela indústria, fé, pão e lousa, aninhada nas montanhas a norte do Porto.</span>
+      <span data-lang-fr>Des mines d'or romaines à une ville Feuille Verte Européenne — les grands jalons de Valongo, forgée par l'industrie, la foi, le pain et l'ardoise, nichée dans les montagnes au nord de Porto.</span>
+    </p>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    <p><span data-lang-en>Scroll to explore</span><span data-lang-pt>Role para explorar</span><span data-lang-fr>Faites défiler</span></p>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><span class="stat-number">~200 BCE</span><span class="stat-label" data-t='{"en":"Roman Occupation","pt":"Ocupação Romana","fr":"Occupation Romaine"}'></span></div>
+  <div class="stat"><span class="stat-number">1836</span><span class="stat-label" data-t='{"en":"Municipality Founded","pt":"Município Fundado","fr":"Commune Fondée"}'></span></div>
+  <div class="stat"><span class="stat-number">75 km²</span><span class="stat-label" data-t='{"en":"Municipal Area","pt":"Área Municipal","fr":"Superficie Municipale"}'></span></div>
+  <div class="stat"><span class="stat-number">94,672</span><span class="stat-label" data-t='{"en":"Inhabitants (2021)","pt":"Habitantes (2021)","fr":"Habitants (2021)"}'></span></div>
+  <div class="stat"><span class="stat-number">7</span><span class="stat-label" data-t='{"en":"Mandates Won by PSD","pt":"Mandatos PSD","fr":"Mandats PSD"}'></span></div>
+  <div class="stat"><span class="stat-number">2022</span><span class="stat-label" data-t='{"en":"EU Green Leaf Award","pt":"Folha Verde Europeia","fr":"Feuille Verte Européenne"}'></span></div>
+</div>
+
+<!-- ═══════════════════ ERA I ═══════════════════ -->
+<div class="era-separator"><div class="era-line"><hr/><span class="era-ornament" data-t='{"en":"❧ Ancient Origins & Pre-Modern Era ❧","pt":"❧ Origens Antigas e Pré-Modernidade ❧","fr":"❧ Origines Anciennes et Ère Pré-Moderne ❧"}'></span><hr/></div></div>
+<div class="era-header">
+  <span class="era-label" data-t='{"en":"Era I","pt":"Era I","fr":"Ère I"}'></span>
+  <h2 class="era-title" data-t='{"en":"Roots in Stone & Gold","pt":"Raízes na Pedra e no Ouro","fr":"Racines dans la Pierre et l\'Or"}'></h2>
+  <p class="era-years">c. 200 BCE – 1820 CE</p>
+</div>
+<div class="timeline">
+
+  <div class="timeline-item">
+    <div class="card">
+      <span class="card-icon">⚒</span>
+      <span class="card-badge badge-milestone" data-t='{"en":"Foundation","pt":"Fundação","fr":"Fondation"}'></span>
+      <div class="card-year">~200 <span>BCE</span></div>
+      <h3 class="card-title" data-t='{"en":"Roman Occupation & Gold Mining","pt":"Ocupação Romana e Mineração de Ouro","fr":"Occupation Romaine et Mines d\'Or"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>The Romans occupied the region, attracted by <strong>gold deposits in the Serra de Santa Justa</strong>. The name derives from the Latin <em>Vallis Longus</em> — "Long Valley." Two Roman roads crossed the municipality.</span>
+        <span data-lang-pt>Os romanos ocuparam a região, atraídos pelos <strong>depósitos de ouro na Serra de Santa Justa</strong>. O nome deriva do latim <em>Vallis Longus</em> — "Vale Longo." Duas estradas romanas atravessavam o município.</span>
+        <span data-lang-fr>Les Romains occupèrent la région, attirés par les <strong>gisements d'or de la Serra de Santa Justa</strong>. Le nom vient du latin <em>Vallis Longus</em> — "Long Vallon". Deux voies romaines traversaient la municipalité.</span>
+      </p>
+      <div class="party-tag pt-mono"><span class="party-dot"></span><span data-t='{"en":"Roman Administration","pt":"Administração Romana","fr":"Administration Romaine"}'></span></div>
+    </div>
+    <div class="timeline-center"><div class="timeline-dot major"></div></div>
+    <div class="timeline-spacer"></div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-spacer"></div>
+    <div class="timeline-center"><div class="timeline-dot"></div></div>
+    <div class="card">
+      <span class="card-icon">🏰</span>
+      <span class="card-badge badge-society" data-t='{"en":"Settlement","pt":"Assentamento","fr":"Peuplement"}'></span>
+      <div class="card-year">~500–900 <span>CE</span></div>
+      <h3 class="card-title" data-t='{"en":"Germanic & Moorish Influences","pt":"Influências Germânicas e Mouriscas","fr":"Influences Germaniques et Mauresques"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>Suebi, Visigoth and Moorish peoples left enduring marks on place names: <strong>"Alfena"</strong> (Arabic), <strong>"Moirama"</strong>, and "Luriz" (Germanic). Iron Age <em>castros</em> survive at Alto do Castro.</span>
+        <span data-lang-pt>Suevos, visigodos e mouros deixaram marcas duradouras nos topónimos: <strong>"Alfena"</strong> (árabe), <strong>"Moirama"</strong> e "Luriz" (germânico). Castros da Idade do Ferro sobrevivem no Alto do Castro.</span>
+        <span data-lang-fr>Suèves, Wisigoths et Maures ont laissé des traces durables dans les toponymes : <strong>"Alfena"</strong> (arabe), <strong>"Moirama"</strong> et "Luriz" (germanique). Des <em>castros</em> de l'Âge du Fer subsistent à Alto do Castro.</span>
+      </p>
+      <div class="party-tag pt-mono"><span class="party-dot"></span><span data-t='{"en":"Medieval Kingdoms","pt":"Reinos Medievais","fr":"Royaumes Médiévaux"}'></span></div>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="card">
+      <span class="card-icon">🍞</span>
+      <span class="card-badge badge-culture" data-t='{"en":"Culinary Heritage","pt":"Património Gastronómico","fr":"Patrimoine Culinaire"}'></span>
+      <div class="card-year">~1400 <span>CE</span></div>
+      <h3 class="card-title" data-t='{"en":"Birth of the Regueifa Bread Tradition","pt":"Nascimento da Tradição da Regueifa","fr":"Naissance de la Tradition du Pain Regueifa"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>Documentation of bread making dates to the Middle Ages. The <em>regueifa</em> — a ring-shaped artisan loaf — became the region's culinary signature. Bread served as currency for paying forums and likely fed sailors during Portugal's Age of Discoveries.</span>
+        <span data-lang-pt>A produção de pão data da Idade Média. A <em>regueifa</em> — pão artesanal em forma de anel — tornou-se a assinatura culinária da região. O pão servia como moeda de pagamento de foros e alimentava provavelmente os marinheiros nas Descobertas.</span>
+        <span data-lang-fr>La fabrication du pain est documentée depuis le Moyen Âge. La <em>regueifa</em> — un pain artisanal en anneau — est devenue la signature culinaire de la région. Il servait de monnaie pour payer les redevances et nourrissait probablement les marins de l'Âge des Découvertes.</span>
+      </p>
+      <div class="party-tag pt-mono"><span class="party-dot"></span><span data-t='{"en":"Portuguese Kingdom","pt":"Reino de Portugal","fr":"Royaume du Portugal"}'></span></div>
+    </div>
+    <div class="timeline-center"><div class="timeline-dot"></div></div>
+    <div class="timeline-spacer"></div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-spacer"></div>
+    <div class="timeline-center"><div class="timeline-dot"></div></div>
+    <div class="card">
+      <span class="card-icon">⚔️</span>
+      <span class="card-badge badge-society" data-t='{"en":"Military History","pt":"História Militar","fr":"Histoire Militaire"}'></span>
+      <div class="card-year">1808–1812</div>
+      <h3 class="card-title" data-t='{"en":"Napoleonic Invasions — A Stage of War","pt":"Invasões Napoleónicas — Palco de Guerra","fr":"Invasions Napoléoniennes — Théâtre de Guerre"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>Napoleon's troops occupied Valongo. A division turned the church into a stable, plundering local wealth. The <strong>Battle of Ponte Ferreira</strong> and the <strong>Battle of the Ant</strong> were fought here, between Liberal forces under D. Pedro and Miguelists under D. Miguel. The Ermesinde convent became a Miguelist military hospital.</span>
+        <span data-lang-pt>As tropas de Napoleão ocuparam Valongo. Uma divisão transformou a igreja em estábulo, saqueando os valores locais. A <strong>Batalha de Ponte Ferreira</strong> e a <strong>Batalha da Formiga</strong> travaram-se nestas terras, entre liberais de D. Pedro e miguelistas de D. Miguel. O convento de Ermesinde serviu de hospital militar miguelista.</span>
+        <span data-lang-fr>Les troupes napoléoniennes occupèrent Valongo. Une division transforma l'église en écurie et pilla les richesses locales. La <strong>Bataille de Ponte Ferreira</strong> et la <strong>Bataille de la Fourmi</strong> se déroulèrent ici, entre les libéraux de D. Pedro et les miguelistes de D. Miguel.</span>
+      </p>
+      <div class="party-tag pt-mono"><span class="party-dot"></span><span data-t='{"en":"Absolute Monarchy","pt":"Monarquia Absoluta","fr":"Monarchie Absolue"}'></span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ ERA II ═══════════════════ -->
+<div class="era-separator"><div class="era-line"><hr/><span class="era-ornament" data-t='{"en":"❧ Liberal Revolution & Municipal Birth ❧","pt":"❧ Revolução Liberal e Nascimento Municipal ❧","fr":"❧ Révolution Libérale et Naissance Municipale ❧"}'></span><hr/></div></div>
+<div class="era-header">
+  <span class="era-label" data-t='{"en":"Era II","pt":"Era II","fr":"Ère II"}'></span>
+  <h2 class="era-title" data-t='{"en":"A Municipality is Born","pt":"Um Município Nasce","fr":"Une Commune est Née"}'></h2>
+  <p class="era-years">1820 – 1860</p>
+</div>
+<div class="timeline">
+
+  <div class="timeline-item">
+    <div class="card featured">
+      <span class="card-icon">👑</span>
+      <span class="card-badge badge-milestone" data-t='{"en":"★ Major Milestone","pt":"★ Marco Histórico","fr":"★ Jalon Majeur"}'></span>
+      <div class="card-year">1836</div>
+      <h3 class="card-title" data-t='{"en":"Creation of the Municipality of Valongo","pt":"Criação do Município de Valongo","fr":"Création de la Commune de Valongo"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>As part of the Liberal administrative reform under <strong>Queen D. Maria II</strong>, the Municipality of Valongo was formally established by decree on 29 November 1836, incorporating the parishes of Sobrado, Campo, Gandra, Alfena, Ermesinde and Valongo.</span>
+        <span data-lang-pt>No âmbito da reforma administrativa liberal da <strong>Rainha D. Maria II</strong>, o Município de Valongo foi criado por decreto de 29 de novembro de 1836, integrando as freguesias de Sobrado, Campo, Gandra, Alfena, Ermesinde e Valongo.</span>
+        <span data-lang-fr>Dans le cadre de la réforme administrative libérale de la <strong>Reine D. Maria II</strong>, la commune de Valongo fut officiellement créée par décret le 29 novembre 1836, intégrant les paroisses de Sobrado, Campo, Gandra, Alfena, Ermesinde et Valongo.</span>
+      </p>
+      <p class="card-detail">
+        <span data-lang-en>Inspired by the Liberal Revolution of 1820 — Portugal's founding constitutional moment.</span>
+        <span data-lang-pt>Inspirado pela Revolução Liberal de 1820 — o momento constitucional fundador de Portugal.</span>
+        <span data-lang-fr>Inspiré par la Révolution Libérale de 1820 — le moment constitutionnel fondateur du Portugal.</span>
+      </p>
+      <div class="party-tag pt-mono"><span class="party-dot"></span><span data-t='{"en":"Setembrismo (Liberal Monarchy)","pt":"Setembrismo (Monarquia Liberal)","fr":"Septembrisme (Monarchie Libérale)"}'></span></div>
+    </div>
+    <div class="timeline-center"><div class="timeline-dot major"></div></div>
+    <div class="timeline-spacer"></div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-spacer"></div>
+    <div class="timeline-center"><div class="timeline-dot"></div></div>
+    <div class="card">
+      <span class="card-icon">🏛</span>
+      <span class="card-badge badge-political" data-t='{"en":"Royal Visit","pt":"Visita Real","fr":"Visite Royale"}'></span>
+      <div class="card-year">1852</div>
+      <h3 class="card-title" data-t='{"en":"The Royal Banquet at Travagem","pt":"O Banquete Real em Travagem","fr":"Le Banquet Royal à Travagem"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>On 18 May 1852, the Municipality hosted Queen <em>D. Maria II</em>, King <em>D. Fernando II</em>, and the future Kings D. Pedro V and D. Luís I. Magnificent decorative arches were erected; contemporaries called the celebration of "admirable splendor." It was D. Maria II's last royal visit to northern Portugal.</span>
+        <span data-lang-pt>A 18 de maio de 1852, o município acolheu a Rainha <em>D. Maria II</em>, o Rei <em>D. Fernando II</em> e os futuros Reis D. Pedro V e D. Luís I. Arcos decorativos magníficos foram erguidos; os contemporâneos descreveram a celebração de "admirável esplendor."</span>
+        <span data-lang-fr>Le 18 mai 1852, la commune accueillit la Reine <em>D. Maria II</em>, le Roi <em>D. Fernando II</em> et les futurs Rois D. Pedro V et D. Luís I. De magnifiques arcs décoratifs furent érigés; les contemporains qualifièrent la célébration d'"admirable splendeur."</span>
+      </p>
+      <div class="party-tag pt-mono"><span class="party-dot"></span><span data-t='{"en":"Regeneração (Constitutional Monarchy)","pt":"Regeneração (Monarquia Constitucional)","fr":"Régénération (Monarchie Constitutionnelle)"}'></span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ ERA III ═══════════════════ -->
+<div class="era-separator"><div class="era-line"><hr/><span class="era-ornament" data-t='{"en":"❧ Industry, Railway & Transformation ❧","pt":"❧ Indústria, Caminho de Ferro e Transformação ❧","fr":"❧ Industrie, Chemin de Fer et Transformation ❧"}'></span><hr/></div></div>
+<div class="era-header">
+  <span class="era-label" data-t='{"en":"Era III","pt":"Era III","fr":"Ère III"}'></span>
+  <h2 class="era-title" data-t='{"en":"Iron, Slate & Steam","pt":"Ferro, Lousa e Vapor","fr":"Fer, Ardoise et Vapeur"}'></h2>
+  <p class="era-years">1860 – 1920</p>
+</div>
+<div class="timeline">
+
+  <div class="timeline-item">
+    <div class="timeline-spacer"></div>
+    <div class="timeline-center"><div class="timeline-dot major"></div></div>
+    <div class="card featured">
+      <span class="card-icon">🚂</span>
+      <span class="card-badge badge-milestone" data-t='{"en":"★ Major Milestone","pt":"★ Marco Histórico","fr":"★ Jalon Majeur"}'></span>
+      <div class="card-year">1875</div>
+      <h3 class="card-title" data-t='{"en":"The Railway Arrives: Douro Line Through Ermesinde","pt":"O Caminho de Ferro Chega: Linha do Douro por Ermesinde","fr":"Le Chemin de Fer Arrive: Ligne du Douro par Ermesinde"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>On 30 July 1875, the Douro railway line opened between <em>Ermesinde and Penafiel</em>. Ermesinde became the <strong>critical national railway junction</strong> where the Douro and Minho lines converged. Rail workers flooded in and the settlement exploded in size.</span>
+        <span data-lang-pt>A 30 de julho de 1875, a linha do Douro abriu entre <em>Ermesinde e Penafiel</em>. Ermesinde tornou-se o <strong>nó ferroviário nacional crítico</strong> onde as linhas do Douro e do Minho convergiam. Trabalhadores ferroviários afluíram e a localidade cresceu exponencialmente.</span>
+        <span data-lang-fr>Le 30 juillet 1875, la ligne du Douro ouvrit entre <em>Ermesinde et Penafiel</em>. Ermesinde devint le <strong>nœud ferroviaire national critique</strong> où les lignes du Douro et du Minho convergaient. Les cheminots affluèrent et la localité explosa.</span>
+      </p>
+      <div class="party-tag pt-mono"><span class="party-dot"></span><span data-t='{"en":"Partido Regenerador (Constitutional Monarchy)","pt":"Partido Regenerador (Monarquia Constitucional)","fr":"Parti Régénérateur (Monarchie Constitutionnelle)"}'></span></div>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="card">
+      <span class="card-icon">🪨</span>
+      <span class="card-badge badge-industrial" data-t='{"en":"Mining","pt":"Mineração","fr":"Exploitation Minière"}'></span>
+      <div class="card-year">1870s–1890s</div>
+      <h3 class="card-title" data-t='{"en":"Slate Mining Industrialises","pt":"A Mineração de Lousa Industrializa-se","fr":"L\'Extraction d\'Ardoise s\'Industrialise"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>Valongo emerged as a <strong>major slate extraction centre</strong>. The Valongo Anticline — a geological formation stretching 70–80 km northeast of Porto — yielded abundant slate formed 350 million years ago. Mines also produced antimony, tungsten, and gold. Slate was processed into writing slates, blackboards, roofing material, and billiard tables.</span>
+        <span data-lang-pt>Valongo emergiu como <strong>grande centro de extração de lousa</strong>. O Anticlinal de Valongo — formação geológica de 70–80 km a nordeste do Porto — produzia lousa abundante com 350 milhões de anos. As minas produziam também antimônio, tungsténio e ouro.</span>
+        <span data-lang-fr>Valongo émergea comme <strong>grand centre d'extraction d'ardoise</strong>. L'Anticlinal de Valongo — formation géologique de 70–80 km au nord-est de Porto — produisait de l'ardoise abondante formée il y a 350 millions d'années. Les mines produisaient aussi de l'antimoine, du tungstène et de l'or.</span>
+      </p>
+      <div class="party-tag pt-mono"><span class="party-dot"></span><span data-t='{"en":"Partido Progressista","pt":"Partido Progressista","fr":"Parti Progressiste"}'></span></div>
+    </div>
+    <div class="timeline-center"><div class="timeline-dot"></div></div>
+    <div class="timeline-spacer"></div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-spacer"></div>
+    <div class="timeline-center"><div class="timeline-dot"></div></div>
+    <div class="card">
+      <span class="card-icon">🏭</span>
+      <span class="card-badge badge-industrial" data-t='{"en":"Industry","pt":"Indústria","fr":"Industrie"}'></span>
+      <div class="card-year">1880s–1900s</div>
+      <h3 class="card-title" data-t='{"en":"Factory Belt Rises Around Ermesinde","pt":"Cinturão Industrial Cresce em Ermesinde","fr":"La Ceinture Industrielle s\'Érige autour d\'Ermesinde"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>Capitalising on the railway connection, large factories established themselves at Ermesinde: the <em>Resineira</em>, <em>Cerâmica Ermesinde</em> (ceramics), and <em>Têxtil de Sá</em> (textiles). Internal migration swelled the population and fundamentally changed the social fabric.</span>
+        <span data-lang-pt>Aproveitando a ligação ferroviária, grandes fábricas instalaram-se em Ermesinde: a <em>Resineira</em>, a <em>Cerâmica de Ermesinde</em> e a <em>Têxtil de Sá</em>. A migração interna aumentou a população e transformou o tecido social do município.</span>
+        <span data-lang-fr>Profitant de la connexion ferroviaire, de grandes usines s'établirent à Ermesinde : la <em>Resineira</em>, la <em>Céramique d'Ermesinde</em> et le <em>Textile de Sá</em>. La migration interne gonfla la population et transforma le tissu social.</span>
+      </p>
+      <div class="party-tag pt-mono"><span class="party-dot"></span><span data-t='{"en":"Rotativismo (Regenerador / Progressista)","pt":"Rotativismo (Regenerador / Progressista)","fr":"Rotativisme (Régénérateur / Progressiste)"}'></span></div>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="card">
+      <span class="card-icon">🏛</span>
+      <span class="card-badge badge-political" data-t='{"en":"Republic","pt":"República","fr":"République"}'></span>
+      <div class="card-year">1910</div>
+      <h3 class="card-title" data-t='{"en":"Portuguese Republic — New Political Era","pt":"República Portuguesa — Nova Era Política","fr":"République Portugaise — Nouvelle Ère Politique"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>The First Portuguese Republic (1910–1926) brought secularisation and new civic institutions to Valongo. Local republican clubs were founded. The tile and brick factory was established in Ermesinde, reflecting the construction boom. The Republic period was turbulent nationally but saw sustained industrial growth locally.</span>
+        <span data-lang-pt>A Primeira República Portuguesa (1910–1926) trouxe secularização e novas instituições cívicas a Valongo. Foram fundados clubes republicanos locais. O período republicano foi turbulento a nível nacional, mas registou crescimento industrial sustentado a nível local.</span>
+        <span data-lang-fr>La Première République Portugaise (1910–1926) apporta la laïcisation et de nouvelles institutions civiques à Valongo. Des clubs républicains locaux furent fondés. La période républicaine fut turbulente au niveau national, mais connut une croissance industrielle soutenue localement.</span>
+      </p>
+      <div class="party-tag pt-rep"><span class="party-dot"></span><span data-t='{"en":"PRP — Partido Republicano Português","pt":"PRP — Partido Republicano Português","fr":"PRP — Parti Républicain Portugais"}'></span></div>
+    </div>
+    <div class="timeline-center"><div class="timeline-dot"></div></div>
+    <div class="timeline-spacer"></div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ ERA IV ═══════════════════ -->
+<div class="era-separator"><div class="era-line"><hr/><span class="era-ornament" data-t='{"en":"❧ Estado Novo, Railway & 20th Century ❧","pt":"❧ Estado Novo, Caminhos de Ferro e Século XX ❧","fr":"❧ Estado Novo, Chemin de Fer et XXe Siècle ❧"}'></span><hr/></div></div>
+<div class="era-header">
+  <span class="era-label" data-t='{"en":"Era IV","pt":"Era IV","fr":"Ère IV"}'></span>
+  <h2 class="era-title" data-t='{"en":"The Authoritarian Century","pt":"O Século Autoritário","fr":"Le Siècle Autoritaire"}'></h2>
+  <p class="era-years">1926 – 1974</p>
+</div>
+<div class="timeline">
+
+  <div class="timeline-item">
+    <div class="timeline-spacer"></div>
+    <div class="timeline-center"><div class="timeline-dot"></div></div>
+    <div class="card">
+      <span class="card-icon">🕊</span>
+      <span class="card-badge badge-society" data-t='{"en":"Political Regime","pt":"Regime Político","fr":"Régime Politique"}'></span>
+      <div class="card-year">1926–1974</div>
+      <h3 class="card-title" data-t='{"en":"Estado Novo — Salazar & Caetano Era","pt":"Estado Novo — Era Salazar e Caetano","fr":"Estado Novo — L\'Ère Salazar et Caetano"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>The Estado Novo authoritarian regime governed Portugal for 48 years under Oliveira Salazar (1932–68) and Marcello Caetano (1968–74). In Valongo, the period saw <strong>public works investment</strong> — roads, schools, water networks — alongside political repression. The municipality was administered by government-appointed councils.</span>
+        <span data-lang-pt>O regime autoritário do Estado Novo governou Portugal durante 48 anos sob Oliveira Salazar (1932–68) e Marcello Caetano (1968–74). Em Valongo, o período viu <strong>investimento em obras públicas</strong> — estradas, escolas, redes de água — a par da repressão política.</span>
+        <span data-lang-fr>Le régime autoritaire de l'Estado Novo gouverna le Portugal pendant 48 ans sous Oliveira Salazar (1932–68) et Marcello Caetano (1968–74). À Valongo, la période fut marquée par des <strong>investissements en infrastructures</strong> — routes, écoles, réseaux d'eau — mais aussi par la répression politique.</span>
+      </p>
+      <div class="party-tag pt-en"><span class="party-dot"></span><span data-t='{"en":"UN/ANP — Estado Novo","pt":"UN/ANP — Estado Novo","fr":"UN/ANP — Estado Novo"}'></span></div>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="card featured">
+      <span class="card-icon">🔀</span>
+      <span class="card-badge badge-milestone" data-t='{"en":"★ Major Milestone","pt":"★ Marco Histórico","fr":"★ Jalon Majeur"}'></span>
+      <div class="card-year">1938</div>
+      <h3 class="card-title" data-t='{"en":"Ermesinde Railway Branch Opens","pt":"Ramal Ferroviário de Ermesinde Inaugura","fr":"L\'Embranchement Ferroviaire d\'Ermesinde Ouvre"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>On 18 September 1938, the Ermesinde railway branch opened — cementing Ermesinde's role as the most important rail junction in northern Portugal, connecting Porto to Braga, Guimarães, Viana do Castelo, Régua and Pocinho.</span>
+        <span data-lang-pt>A 18 de setembro de 1938, o ramal ferroviário de Ermesinde inaugurou — consolidando o papel de Ermesinde como o mais importante nó ferroviário do norte de Portugal, ligando o Porto a Braga, Guimarães, Viana do Castelo, Régua e Pocinho.</span>
+        <span data-lang-fr>Le 18 septembre 1938, l'embranchement ferroviaire d'Ermesinde ouvrit — consolidant le rôle d'Ermesinde comme le nœud ferroviaire le plus important du nord du Portugal, reliant Porto à Braga, Guimarães, Viana do Castelo, Régua et Pocinho.</span>
+      </p>
+      <div class="party-tag pt-en"><span class="party-dot"></span><span data-t='{"en":"UN — União Nacional (Estado Novo)","pt":"UN — União Nacional (Estado Novo)","fr":"UN — Union Nationale (Estado Novo)"}'></span></div>
+    </div>
+    <div class="timeline-center"><div class="timeline-dot major"></div></div>
+    <div class="timeline-spacer"></div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-spacer"></div>
+    <div class="timeline-center"><div class="timeline-dot"></div></div>
+    <div class="card">
+      <span class="card-icon">⛏</span>
+      <span class="card-badge badge-industrial" data-t='{"en":"Extraction","pt":"Extração","fr":"Extraction"}'></span>
+      <div class="card-year">1940s–1960s</div>
+      <h3 class="card-title" data-t='{"en":"Peak of Mineral Extraction","pt":"Pico da Extração Mineral","fr":"Apogée de l\'Extraction Minérale"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>Mid-century Valongo reached peak output from its diverse mineral deposits. The São Pedro da Cova coal mine operated for <strong>170 years</strong>. Alfena developed a unique toy-making industry — handmade traditional Portuguese toys of paper, wood, and plastic at an industrial scale.</span>
+        <span data-lang-pt>A meio do século, Valongo atingiu o pico de produção dos seus variados depósitos minerais. A mina de carvão de São Pedro da Cova funcionou durante <strong>170 anos</strong>. Alfena desenvolveu uma indústria única de fabrico artesanal de brinquedos tradicionais portugueses.</span>
+        <span data-lang-fr>À mi-siècle, Valongo atteignit son pic de production minérale. La mine de charbon de São Pedro da Cova fonctionna pendant <strong>170 ans</strong>. Alfena développa une industrie unique de fabrication artisanale de jouets traditionnels portugais.</span>
+      </p>
+      <div class="party-tag pt-en"><span class="party-dot"></span><span data-t='{"en":"ANP — Acção Nacional Popular (Estado Novo)","pt":"ANP — Acção Nacional Popular (Estado Novo)","fr":"ANP — Action Nationale Populaire (Estado Novo)"}'></span></div>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="card">
+      <span class="card-icon">🌹</span>
+      <span class="card-badge badge-society" data-t='{"en":"Revolution","pt":"Revolução","fr":"Révolution"}'></span>
+      <div class="card-year">1974</div>
+      <h3 class="card-title" data-t='{"en":"Carnation Revolution — Democracy Arrives","pt":"Revolução dos Cravos — A Democracia Chega","fr":"Révolution des Œillets — La Démocratie Arrive"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>The <strong>Carnation Revolution of 25 April 1974</strong> ended 48 years of authoritarian Estado Novo rule. The Armed Forces Movement (MFA) seized power peacefully — Valongo's workers, long suppressed, could now organise freely. A new era of democratic municipal governance began in 1976.</span>
+        <span data-lang-pt>A <strong>Revolução dos Cravos de 25 de Abril de 1974</strong> pôs fim a 48 anos do regime autoritário do Estado Novo. O Movimento das Forças Armadas (MFA) tomou o poder pacificamente — os trabalhadores de Valongo, longamente reprimidos, puderam agora organizar-se livremente.</span>
+        <span data-lang-fr>La <strong>Révolution des Œillets du 25 avril 1974</strong> mit fin à 48 ans du régime autoritaire de l'Estado Novo. Le Mouvement des Forces Armées (MFA) prit le pouvoir pacifiquement — les travailleurs de Valongo purent désormais s'organiser librement.</span>
+      </p>
+      <div class="party-tag pt-junta"><span class="party-dot"></span><span data-t='{"en":"MFA — Junta de Salvação Nacional","pt":"MFA — Junta de Salvação Nacional","fr":"MFA — Junte de Salut National"}'></span></div>
+    </div>
+    <div class="timeline-center"><div class="timeline-dot major"></div></div>
+    <div class="timeline-spacer"></div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ ERA V ═══════════════════ -->
+<div class="era-separator"><div class="era-line"><hr/><span class="era-ornament" data-t='{"en":"❧ Democracy, Growth & the Modern City ❧","pt":"❧ Democracia, Crescimento e a Cidade Moderna ❧","fr":"❧ Démocratie, Croissance et la Ville Moderne ❧"}'></span><hr/></div></div>
+<div class="era-header">
+  <span class="era-label" data-t='{"en":"Era V","pt":"Era V","fr":"Ère V"}'></span>
+  <h2 class="era-title" data-t='{"en":"The Democratic Municipality","pt":"O Município Democrático","fr":"La Commune Démocratique"}'></h2>
+  <p class="era-years">1976 – 2025</p>
+</div>
+<div class="timeline">
+
+  <div class="timeline-item">
+    <div class="timeline-spacer"></div>
+    <div class="timeline-center"><div class="timeline-dot major"></div></div>
+    <div class="card featured">
+      <span class="card-icon">🗳</span>
+      <span class="card-badge badge-milestone" data-t='{"en":"★ Major Milestone","pt":"★ Marco Histórico","fr":"★ Jalon Majeur"}'></span>
+      <div class="card-year">1976–1993</div>
+      <h3 class="card-title" data-t='{"en":"First Democratic Elections — PS Era","pt":"Primeiras Eleições Democráticas — Era do PS","fr":"Premières Élections Démocratiques — Ère du PS"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>The first local democratic elections took place in 1976. <strong>PS (Socialist Party)</strong> won and governed Valongo from 1976, dominating the municipality for most of this period. The exception was 1979 when the Aliança Democrática (PSD+CDS+PPM) won, and 1985 when PS and PSD tied. PS reinstated clear control by 1989 and held it until 1993.</span>
+        <span data-lang-pt>As primeiras eleições autárquicas democráticas realizaram-se em 1976. O <strong>PS (Partido Socialista)</strong> venceu e governou Valongo durante a maior parte deste período. A exceção foi 1979, quando a Aliança Democrática (PSD+CDS+PPM) venceu, e 1985, quando PS e PSD empataram. O PS retomou o controlo claro em 1989 e manteve-o até 1993.</span>
+        <span data-lang-fr>Les premières élections locales démocratiques eurent lieu en 1976. Le <strong>PS (Parti Socialiste)</strong> remporta la victoire et gouverna Valongo pendant la majeure partie de cette période. L'exception fut 1979 lorsque l'Alliance Démocratique (PSD+CDS+PPM) gagna, et 1985 lorsque PS et PSD firent match nul.</span>
+      </p>
+      <div class="party-tag pt-ps"><span class="party-dot"></span><span data-t='{"en":"PS — Partido Socialista","pt":"PS — Partido Socialista","fr":"PS — Parti Socialiste"}'></span></div>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="card featured">
+      <span class="card-icon">🏗</span>
+      <span class="card-badge badge-milestone" data-t='{"en":"★ Political Era","pt":"★ Era Política","fr":"★ Ère Politique"}'></span>
+      <div class="card-year">1993–2013</div>
+      <h3 class="card-title" data-t='{"en":"20 Years of PSD — Fernando Melo Era","pt":"20 Anos de PSD — Era Fernando Melo","fr":"20 Ans de PSD — L\'Ère Fernando Melo"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>In 1993, <strong>Fernando Melo (PSD)</strong> won the municipality, launching a 20-year period of Social Democratic dominance. PSD achieved <em>three consecutive absolute majorities</em> (1997, 2001, 2005). Major infrastructure projects were delivered: highway A4 and A41 integration, commercial expansion. In 2012, Melo stepped down and <em>João Paulo Baltazar</em> briefly held the presidency before the 2013 election.</span>
+        <span data-lang-pt>Em 1993, <strong>Fernando Melo (PSD)</strong> venceu o município, lançando um período de 20 anos de domínio social-democrata. O PSD obteve <em>três maiorias absolutas consecutivas</em> (1997, 2001, 2005). Grandes projetos de infraestrutura foram concluídos: integração das autoestradas A4 e A41, expansão comercial. Em 2012, Melo demitiu-se e <em>João Paulo Baltazar</em> assumiu brevemente antes das eleições de 2013.</span>
+        <span data-lang-fr>En 1993, <strong>Fernando Melo (PSD)</strong> remporta la commune, lançant une période de 20 ans de domination social-démocrate. Le PSD obtint <em>trois majorités absolues consécutives</em> (1997, 2001, 2005). De grands projets d'infrastructure furent réalisés : intégration des autoroutes A4 et A41, expansion commerciale.</span>
+      </p>
+      <div class="party-tag pt-psd"><span class="party-dot"></span><span data-t='{"en":"PSD — Partido Social Democrata · Fernando Melo","pt":"PSD — Partido Social Democrata · Fernando Melo","fr":"PSD — Parti Social-Démocrate · Fernando Melo"}'></span></div>
+    </div>
+    <div class="timeline-center"><div class="timeline-dot major"></div></div>
+    <div class="timeline-spacer"></div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-spacer"></div>
+    <div class="timeline-center"><div class="timeline-dot"></div></div>
+    <div class="card">
+      <span class="card-icon">🛍</span>
+      <span class="card-badge badge-society" data-t='{"en":"Commerce","pt":"Comércio","fr":"Commerce"}'></span>
+      <div class="card-year">2003</div>
+      <h3 class="card-title" data-t='{"en":"Parque Nascente — Porto's Premier Mall","pt":"Parque Nascente — O Grande Centro Comercial do Porto","fr":"Parque Nascente — Le Grand Centre Commercial de Porto"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>Under PSD governance, the <strong>Parque Nascente</strong> shopping complex opened, becoming one of Porto's flagship retail destinations. 135 stores, 35 restaurants, a cinema, and 12.5 million annual visitors. It signalled Valongo's integration into the metropolitan commercial economy.</span>
+        <span data-lang-pt>Sob a governação do PSD, o complexo comercial <strong>Parque Nascente</strong> abriu, tornando-se um dos destinos comerciais de referência do Porto. 135 lojas, 35 restaurantes, um cinema e 12,5 milhões de visitantes anuais.</span>
+        <span data-lang-fr>Sous la gouvernance du PSD, le complexe commercial <strong>Parque Nascente</strong> ouvrit, devenant l'une des destinations commerciales phares de Porto. 135 magasins, 35 restaurants, un cinéma et 12,5 millions de visiteurs annuels.</span>
+      </p>
+      <div class="party-tag pt-psd"><span class="party-dot"></span><span data-t='{"en":"PSD — Partido Social Democrata","pt":"PSD — Partido Social Democrata","fr":"PSD — Parti Social-Démocrate"}'></span></div>
+    </div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="card featured">
+      <span class="card-icon">🌹</span>
+      <span class="card-badge badge-milestone" data-t='{"en":"★ Political Turning Point","pt":"★ Viragem Política","fr":"★ Tournant Politique"}'></span>
+      <div class="card-year">2013–2025</div>
+      <h3 class="card-title" data-t='{"en":"PS Returns — José Manuel Ribeiro Era","pt":"PS Regressa — Era José Manuel Ribeiro","fr":"Le PS Revient — L\'Ère José Manuel Ribeiro"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>In 2013, <strong>José Manuel Ribeiro (PS)</strong> won by the narrowest ever margin — just 2% — ending PSD's 20-year hold. PS achieved absolute majority in 2017 and 2021 (50.12%). Ribeiro earned international recognition: GPM member, Committee of the Regions delegate. He led Valongo to the <strong>European Green Leaf 2022</strong> title. In 2025, <em>Paulo Esteves Ferreira</em> (PS) succeeded him but without majority.</span>
+        <span data-lang-pt>Em 2013, <strong>José Manuel Ribeiro (PS)</strong> venceu com a margem mais curta de sempre — apenas 2% — pondo fim aos 20 anos do PSD. O PS obteve maioria absoluta em 2017 e 2021 (50,12%). Ribeiro conquistou reconhecimento internacional. Liderou Valongo ao título de <strong>Folha Verde Europeia 2022</strong>. Em 2025, <em>Paulo Esteves Ferreira</em> (PS) sucedeu-lhe, mas sem maioria.</span>
+        <span data-lang-fr>En 2013, <strong>José Manuel Ribeiro (PS)</strong> remporta la victoire avec la marge la plus étroite jamais enregistrée — seulement 2% — mettant fin aux 20 ans du PSD. Le PS obtint la majorité absolue en 2017 et 2021 (50,12%). Ribeiro mena Valongo au titre de <strong>Feuille Verte Européenne 2022</strong>.</span>
+      </p>
+      <div class="party-tag pt-ps"><span class="party-dot"></span><span data-t='{"en":"PS — Partido Socialista · J. M. Ribeiro / P. E. Ferreira","pt":"PS — Partido Socialista · J. M. Ribeiro / P. E. Ferreira","fr":"PS — Parti Socialiste · J. M. Ribeiro / P. E. Ferreira"}'></span></div>
+    </div>
+    <div class="timeline-center"><div class="timeline-dot major"></div></div>
+    <div class="timeline-spacer"></div>
+  </div>
+
+  <div class="timeline-item">
+    <div class="timeline-spacer"></div>
+    <div class="timeline-center"><div class="timeline-dot major"></div></div>
+    <div class="card featured">
+      <span class="card-icon">🌿</span>
+      <span class="card-badge badge-milestone" data-t='{"en":"★ Major Milestone","pt":"★ Marco Histórico","fr":"★ Jalon Majeur"}'></span>
+      <div class="card-year">2022</div>
+      <h3 class="card-title" data-t='{"en":"European Green Leaf Award","pt":"Prémio Folha Verde Europeia","fr":"Prix Feuille Verte Européenne"}'></h3>
+      <p class="card-body">
+        <span data-lang-en>The <strong>European Commission awarded Valongo the European Green Leaf 2022 title</strong>, recognising exceptional commitments to <em>forest conservation</em>, <em>climate adaptation</em>, and <em>circular economy</em>. From Roman gold mining to EU sustainability champion — a remarkable two-thousand-year journey of reinvention.</span>
+        <span data-lang-pt>A <strong>Comissão Europeia atribuiu a Valongo o título Folha Verde Europeia 2022</strong>, reconhecendo os compromissos excepcionais com a <em>conservação florestal</em>, a <em>adaptação climática</em> e a <em>economia circular</em>. Das minas de ouro romanas ao campeão europeu de sustentabilidade — uma notável jornada de dois milénios de reinvenção.</span>
+        <span data-lang-fr>La <strong>Commission Européenne a décerné à Valongo le titre Feuille Verte Européenne 2022</strong>, reconnaissant des engagements exceptionnels envers la <em>conservation des forêts</em>, l'<em>adaptation climatique</em> et l'<em>économie circulaire</em>. Des mines d'or romaines au champion européen de durabilité.</span>
+      </p>
+      <div class="party-tag pt-ps"><span class="party-dot"></span><span data-t='{"en":"PS — Partido Socialista · José Manuel Ribeiro","pt":"PS — Partido Socialista · José Manuel Ribeiro","fr":"PS — Parti Socialiste · José Manuel Ribeiro"}'></span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ POLITICAL DASHBOARD ═══════════════════ -->
+<section class="dashboard-section">
+  <div class="dashboard-inner">
+    <div class="dashboard-header">
+      <span class="era-label" data-t='{"en":"Political Analytics","pt":"Análise Política","fr":"Analyse Politique"}'></span>
+      <h2 class="dashboard-title" data-t='{"en":"Who Governed Valongo?","pt":"Quem Governou Valongo?","fr":"Qui a Gouverné Valongo ?"}'></h2>
+      <p class="dashboard-subtitle">
+        <span data-lang-en>Democratic era (1976–2025) · Quantified impact analysis by party</span>
+        <span data-lang-pt>Era democrática (1976–2025) · Análise de impacto quantificada por partido</span>
+        <span data-lang-fr>Ère démocratique (1976–2025) · Analyse d'impact quantifiée par parti</span>
+      </p>
+    </div>
+
+    <!-- WINNER CARD -->
+    <div class="winner-section">
+      <div class="winner-card">
+        <div class="winner-badge"><span class="w-trophy">🏆</span><span class="w-label" data-t='{"en":"MOST ELECTED","pt":"MAIS ELEITO","fr":"LE PLUS ÉLU"}'></span></div>
+        <div class="winner-info">
+          <p class="winner-party-full" data-t='{"en":"PARTIDO SOCIAL DEMOCRATA","pt":"PARTIDO SOCIAL DEMOCRATA","fr":"PARTI SOCIAL-DÉMOCRATE"}'></p>
+          <p class="winner-party-name" style="color:#ff6600;">PSD</p>
+          <div class="winner-stats">
+            <div class="winner-stat"><div class="winner-stat-n" style="color:#ff6600;">7</div><div class="winner-stat-l" data-t='{"en":"Mandates Won","pt":"Mandatos Ganhos","fr":"Mandats Remportés"}'></div></div>
+            <div class="winner-stat"><div class="winner-stat-n" style="color:#ff6600;">20</div><div class="winner-stat-l" data-t='{"en":"Years in Power","pt":"Anos no Poder","fr":"Années au Pouvoir"}'></div></div>
+            <div class="winner-stat"><div class="winner-stat-n" style="color:#ff6600;">3</div><div class="winner-stat-l" data-t='{"en":"Absolute Majorities","pt":"Maiorias Absolutas","fr":"Majorités Absolues"}'></div></div>
+          </div>
+        </div>
+        <div class="winner-desc">
+          <span data-lang-en>The PSD won 7 municipal elections in Valongo between 1976 and 2025 (counting 1979 as the AD coalition). Fernando Melo's era (1993–2012) defined the modern city — three consecutive absolute majorities, A4/A41 highway integration, Parque Nascente (2003), and a period of strong economic and industrial growth. However the PS has dominated since 2013 under José Manuel Ribeiro, winning the EU Green Leaf 2022 award.</span>
+          <span data-lang-pt>O PSD venceu 7 eleições autárquicas em Valongo entre 1976 e 2025 (contando 1979 como coligação AD). A era de Fernando Melo (1993–2012) definiu a cidade moderna — três maiorias absolutas consecutivas, integração das autoestradas A4/A41, Parque Nascente (2003) e um período de forte crescimento económico e industrial. Porém, o PS domina desde 2013 sob José Manuel Ribeiro, ganhando o prémio Folha Verde Europeia 2022.</span>
+          <span data-lang-fr>Le PSD a remporté 7 élections municipales à Valongo entre 1976 et 2025 (en comptant 1979 comme coalition AD). L'ère de Fernando Melo (1993–2012) a défini la ville moderne — trois majorités absolues consécutives, intégration des autoroutes A4/A41, Parque Nascente (2003) et une période de forte croissance économique et industrielle. Cependant, le PS domine depuis 2013 sous José Manuel Ribeiro, gagnant le prix Feuille Verte Européenne 2022.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS GRID -->
+    <div class="charts-grid">
+
+      <!-- Chart 1: Donut — Electoral Mandates -->
+      <div class="chart-card">
+        <span class="chart-label" data-t='{"en":"Electoral Record (1976–2025)","pt":"Histórico Eleitoral (1976–2025)","fr":"Bilan Électoral (1976–2025)"}'></span>
+        <h3 class="chart-title" data-t='{"en":"Municipal Mandates by Party","pt":"Mandatos Municipais por Partido","fr":"Mandats Municipaux par Parti"}'></h3>
+        <div class="chart-canvas-wrap"><canvas id="chartDonut"></canvas></div>
+      </div>
+
+      <!-- Chart 2: Horizontal bar — Years in power -->
+      <div class="chart-card">
+        <span class="chart-label" data-t='{"en":"Governance (1976–2025)","pt":"Governação (1976–2025)","fr":"Gouvernance (1976–2025)"}'></span>
+        <h3 class="chart-title" data-t='{"en":"Years Governing Valongo","pt":"Anos a Governar Valongo","fr":"Années à Gouverner Valongo"}'></h3>
+        <div class="chart-canvas-wrap"><canvas id="chartYears"></canvas></div>
+      </div>
+
+      <!-- Chart 3: Radar — PS Impact -->
+      <div class="chart-card">
+        <span class="chart-label" data-t='{"en":"PS · 1976–1993, 2013–2025","pt":"PS · 1976–1993, 2013–2025","fr":"PS · 1976–1993, 2013–2025"}'></span>
+        <h3 class="chart-title" data-t='{"en":"PS Impact Radar","pt":"Radar de Impacto do PS","fr":"Radar d\'Impact du PS"}'></h3>
+        <div class="chart-canvas-wrap"><canvas id="chartRadarPS"></canvas></div>
+      </div>
+
+      <!-- Chart 4: Radar — PSD Impact -->
+      <div class="chart-card">
+        <span class="chart-label" data-t='{"en":"PSD · 1979–1982, 1993–2013","pt":"PSD · 1979–1982, 1993–2013","fr":"PSD · 1979–1982, 1993–2013"}'></span>
+        <h3 class="chart-title" data-t='{"en":"PSD Impact Radar","pt":"Radar de Impacto do PSD","fr":"Radar d\'Impact du PSD"}'></h3>
+        <div class="chart-canvas-wrap"><canvas id="chartRadarPSD"></canvas></div>
+      </div>
+
+      <!-- Chart 5: Bar — Impact comparison (full width) -->
+      <div class="chart-card full">
+        <span class="chart-label" data-t='{"en":"Quantified Impact Analysis","pt":"Análise de Impacto Quantificado","fr":"Analyse d\'Impact Quantifié"}'></span>
+        <h3 class="chart-title" data-t='{"en":"PS vs. PSD — Impact on Valongo Across 6 Dimensions (Score 0–10)","pt":"PS vs. PSD — Impacto em Valongo em 6 Dimensões (Pontuação 0–10)","fr":"PS vs. PSD — Impact sur Valongo selon 6 Dimensions (Score 0–10)"}'></h3>
+        <div class="chart-canvas-wrap tall"><canvas id="chartCompare"></canvas></div>
+      </div>
+
+    </div>
+
+    <!-- IMPACT TABLE -->
+    <div class="chart-card" style="margin-top:0;">
+      <span class="chart-label" data-t='{"en":"Detailed Impact Scores","pt":"Pontuações de Impacto Detalhadas","fr":"Scores d\'Impact Détaillés"}'></span>
+      <h3 class="chart-title" data-t='{"en":"What Each Party Did for Valongo","pt":"O Que Cada Partido Fez por Valongo","fr":"Ce que Chaque Parti a Fait pour Valongo"}'></h3>
+      <table class="impact-table">
+        <thead>
+          <tr>
+            <th data-t='{"en":"Dimension","pt":"Dimensão","fr":"Dimension"}'></th>
+            <th>PS</th>
+            <th>PSD</th>
+          </tr>
+        </thead>
+        <tbody id="impactTableBody"></tbody>
+      </table>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:1.5rem; font-style:italic;">
+        <span data-lang-en>* Scores (0–10) are calculated based on documented achievements, infrastructure investment, awarded recognitions, and historical records from each governing period.</span>
+        <span data-lang-pt>* As pontuações (0–10) são calculadas com base em realizações documentadas, investimento em infraestruturas, reconhecimentos atribuídos e registos históricos de cada período de governação.</span>
+        <span data-lang-fr>* Les scores (0–10) sont calculés sur la base des réalisations documentées, des investissements en infrastructures, des reconnaissances obtenues et des archives historiques de chaque période de gouvernance.</span>
+      </p>
+    </div>
+
+    <!-- ELECTION TIMELINE BARS -->
+    <div class="chart-card" style="margin-top:2rem;">
+      <span class="chart-label" data-t='{"en":"Election History","pt":"Histórico Eleitoral","fr":"Historique Électoral"}'></span>
+      <h3 class="chart-title" data-t='{"en":"Ruling Party by Election Year","pt":"Partido Governante por Ano Eleitoral","fr":"Parti Gouvernant par Année Électorale"}'></h3>
+      <div id="ruleTimeline" class="rule-timeline" style="margin-top:1.5rem;"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span class="footer-ornament">✦</span>
+  <p class="footer-title" data-t='{"en":""For a long time, there was still talk with great admiration of the gigantic and beautiful arches…"","pt":""Por muito tempo ainda se falou com grande admiração dos gigantescos e belos arcos…"","fr":""Longtemps encore on parla avec grande admiration des arcs gigantesques et beaux…""}'></p>
+  <p style="font-style: italic; color: var(--muted); margin-bottom: 1.5rem;">
+    <span data-lang-en>— Contemporary account of the Royal Visit of 1852</span>
+    <span data-lang-pt>— Relato contemporâneo da Visita Real de 1852</span>
+    <span data-lang-fr>— Récit contemporain de la Visite Royale de 1852</span>
+  </p>
+  <div class="hero-divider" style="justify-content:center; margin-bottom: 1.5rem;">
+    <span class="ln"></span><span class="orn" style="color:var(--gold);">⸻</span><span class="ln ln-r"></span>
+  </div>
+  <p>Chronos de Valongo · Historical Chronicle · Porto District, Portugal</p>
+  <p style="margin-top: 0.5rem;">
+    <span data-lang-en>Sources: Wikipedia · Visit Portugal · Observador (Autárquicas 2021/2025) · Global Parliament of Mayors · JPN · CP – Comboios de Portugal</span>
+    <span data-lang-pt>Fontes: Wikipedia · Visit Portugal · Observador (Autárquicas 2021/2025) · Parlamento Global de Presidentes · JPN · CP – Comboios de Portugal</span>
+    <span data-lang-fr>Sources : Wikipedia · Visit Portugal · Observador (Municipales 2021/2025) · Parlement Mondial des Maires · JPN · CP – Comboios de Portugal</span>
+  </p>
+  <p style="margin-top: 1rem; font-size: 0.75rem; opacity: 0.5;">
+    <span data-lang-en>Designed as a historical reference document · All impact scores are researcher estimates</span>
+    <span data-lang-pt>Concebido como documento de referência histórica · Todas as pontuações de impacto são estimativas do investigador</span>
+    <span data-lang-fr>Conçu comme document de référence historique · Tous les scores d'impact sont des estimations de recherche</span>
+  </p>
+</footer>
+
+<script>
+// ─── i18n system ───────────────────────────────
+function setLang(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang);
+  });
+  // Update data-t elements
+  document.querySelectorAll('[data-t]').forEach(el => {
+    try {
+      const obj = JSON.parse(el.getAttribute('data-t'));
+      if (obj[lang]) el.textContent = obj[lang];
+    } catch(e){}
+  });
+  updateChartLabels(lang);
+  buildRuleTimeline(lang);
+  buildImpactTable(lang);
+}
+
+// ─── Scroll reveal ─────────────────────────────
+const items = document.querySelectorAll('.timeline-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+items.forEach(i => observer.observe(i));
+
+// ─── Hero tiles ────────────────────────────────
+document.querySelectorAll('.hero-tile').forEach((tile, i) => {
+  tile.style.animation = `fadeUp 1s ease forwards ${0.8 + i * 0.15}s`;
+  tile.style.opacity = 0;
+});
+
+// ─── DATA ──────────────────────────────────────
+const parties = {
+  PS:  { color: '#e0343e', label: { en: 'PS (Socialist)', pt: 'PS (Socialista)', fr: 'PS (Socialiste)' } },
+  PSD: { color: '#ff6600', label: { en: 'PSD (Social Democrat)', pt: 'PSD (Social-democrata)', fr: 'PSD (Social-Démocrate)' } },
+  AD:  { color: '#dd8800', label: { en: 'AD (PSD+CDS+PPM)', pt: 'AD (PSD+CDS+PPM)', fr: 'AD (PSD+CDS+PPM)' } },
+};
+
+const elections = [
+  { year: 1976, party:'PS',  pres:'—',                yearsTo: 1979 },
+  { year: 1979, party:'AD',  pres:'—',                yearsTo: 1982 },
+  { year: 1982, party:'PS',  pres:'—',                yearsTo: 1985 },
+  { year: 1985, party:'PS',  pres:'—',                yearsTo: 1989, note:'Tie PS/PSD' },
+  { year: 1989, party:'PS',  pres:'—',                yearsTo: 1993 },
+  { year: 1993, party:'PSD', pres:'Fernando Melo',    yearsTo: 1997 },
+  { year: 1997, party:'PSD', pres:'Fernando Melo',    yearsTo: 2001, majority: true },
+  { year: 2001, party:'PSD', pres:'Fernando Melo',    yearsTo: 2005, majority: true },
+  { year: 2005, party:'PSD', pres:'Fernando Melo',    yearsTo: 2009, majority: true },
+  { year: 2009, party:'PSD', pres:'Fernando Melo',    yearsTo: 2013 },
+  { year: 2013, party:'PS',  pres:'José M. Ribeiro',  yearsTo: 2017 },
+  { year: 2017, party:'PS',  pres:'José M. Ribeiro',  yearsTo: 2021, majority: true },
+  { year: 2021, party:'PS',  pres:'José M. Ribeiro',  yearsTo: 2025, majority: true },
+  { year: 2025, party:'PS',  pres:'P. E. Ferreira',   yearsTo: 2029 },
+];
+
+const impactDimensions = {
+  en: ['Infrastructure', 'Environment', 'Culture & Heritage', 'Economy', 'Social Services', 'Education'],
+  pt: ['Infraestrutura', 'Ambiente', 'Cultura e Património', 'Economia', 'Serviços Sociais', 'Educação'],
+  fr: ['Infrastructure', 'Environnement', 'Culture et Patrimoine', 'Économie', 'Services Sociaux', 'Éducation'],
+};
+const psScores  = [6, 9, 8, 6, 8, 8];
+const psdScores = [9, 4, 6, 9, 6, 6];
+
+const TOTAL_YEARS = 49; // 1976-2025
+function getYears(p) {
+  return elections.filter(e => e.party === p || e.party === 'AD' && p === 'AD')
+    .reduce((s, e) => s + (e.yearsTo - e.year), 0);
+}
+
+// ─── Chart defaults ───────────────────────────
+const chartDefaults = {
+  plugins: { legend: { labels: { color: '#c9922a', font: { family:'EB Garamond', size: 13 } } } },
+  scales: {}
+};
+const darkGrid = { color: 'rgba(201,146,42,0.1)' };
+const darkTick = { color: '#7a6a52', font: { family: 'EB Garamond', size: 12 } };
+
+// Chart 1 — Donut
+const ctxDonut = document.getElementById('chartDonut').getContext('2d');
+const psCount  = elections.filter(e => e.party === 'PS').length;
+const psdCount = elections.filter(e => e.party === 'PSD').length;
+const adCount  = elections.filter(e => e.party === 'AD').length;
+const donutChart = new Chart(ctxDonut, {
+  type: 'doughnut',
+  data: {
+    labels: ['PS', 'PSD', 'AD (1979)'],
+    datasets: [{
+      data: [psCount, psdCount, adCount],
+      backgroundColor: ['#e0343e', '#ff6600', '#dd8800'],
+      borderColor: '#1a1208', borderWidth: 3,
+    }]
+  },
+  options: {
+    cutout: '65%',
+    plugins: {
+      legend: { labels: { color: '#c9922a', font: { family:'EB Garamond', size:14 }, padding: 18 } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} mandates` } }
+    }
+  }
+});
+
+// Chart 2 — Years bar
+const ctxYears = document.getElementById('chartYears').getContext('2d');
+const psYears  = getYears('PS');
+const psdYears = getYears('PSD');
+const adYears  = getYears('AD');
+const yearsChart = new Chart(ctxYears, {
+  type: 'bar',
+  data: {
+    labels: ['PS', 'PSD', 'AD (1979–82)'],
+    datasets: [{
+      data: [psYears, psdYears, adYears],
+      backgroundColor: ['rgba(224,52,62,0.7)', 'rgba(255,102,0,0.7)', 'rgba(221,136,0,0.7)'],
+      borderColor: ['#e0343e', '#ff6600', '#dd8800'],
+      borderWidth: 2, borderRadius: 2,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: darkGrid, ticks: { ...darkTick, callback: v => v + ' yr' }, border: { color: 'transparent' } },
+      y: { grid: { display: false }, ticks: darkTick, border: { color: 'transparent' } }
+    }
+  }
+});
+
+// Radar helper
+function makeRadar(id, scores, color, label) {
+  const ctx = document.getElementById(id).getContext('2d');
+  return new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: impactDimensions.en,
+      datasets: [{
+        label, data: scores,
+        backgroundColor: color.replace(')', ',0.2)').replace('rgb', 'rgba'),
+        borderColor: color, borderWidth: 2,
+        pointBackgroundColor: color, pointRadius: 4,
+      }]
+    },
+    options: {
+      plugins: { legend: { labels: { color: '#c9922a', font: { family:'EB Garamond', size:13 } } } },
+      scales: {
+        r: {
+          min: 0, max: 10,
+          grid: darkGrid,
+          angleLines: { color: 'rgba(201,146,42,0.15)' },
+          ticks: { ...darkTick, backdropColor: 'transparent', stepSize: 2 },
+          pointLabels: { color: '#c9922a', font: { family:'EB Garamond', size:12 } },
+        }
+      }
+    }
+  });
+}
+const radarPS  = makeRadar('chartRadarPS',  psScores,  '#e0343e', 'PS');
+const radarPSD = makeRadar('chartRadarPSD', psdScores, '#ff6600', 'PSD');
+
+// Chart 5 — Grouped bar compare
+const ctxCompare = document.getElementById('chartCompare').getContext('2d');
+const compareChart = new Chart(ctxCompare, {
+  type: 'bar',
+  data: {
+    labels: impactDimensions.en,
+    datasets: [
+      { label: 'PS',  data: psScores,  backgroundColor: 'rgba(224,52,62,0.7)',  borderColor: '#e0343e', borderWidth: 2, borderRadius: 2 },
+      { label: 'PSD', data: psdScores, backgroundColor: 'rgba(255,102,0,0.7)',  borderColor: '#ff6600', borderWidth: 2, borderRadius: 2 },
+    ]
+  },
+  options: {
+    plugins: { legend: { labels: { color: '#c9922a', font: { family:'EB Garamond', size:14 } } } },
+    scales: {
+      y: { min: 0, max: 10, grid: darkGrid, ticks: darkTick, border: { color: 'transparent' } },
+      x: { grid: { display: false }, ticks: darkTick, border: { color: 'transparent' } }
+    }
+  }
+});
+
+// ─── Rule Timeline ─────────────────────────────
+function buildRuleTimeline(lang) {
+  const container = document.getElementById('ruleTimeline');
+  container.innerHTML = '';
+  elections.forEach(e => {
+    const party = parties[e.party] || parties.PS;
+    const dur = e.yearsTo - e.year;
+    const pct = Math.round((dur / TOTAL_YEARS) * 100);
+    const note = e.majority ? (lang==='pt'?'MA':lang==='fr'?'MA':'AM') + ' · ' : '';
+    const w = document.createElement('div');
+    w.className = 'rule-bar-wrap';
+    w.innerHTML = `
+      <div class="rule-bar-head">
+        <span class="rule-bar-name" style="color:${party.color}">${e.year} · <strong>${e.party}</strong> ${e.pres !== '—' ? '· ' + e.pres : ''} ${e.note ? '· <em style="color:var(--muted);font-size:0.9em">'+e.note+'</em>' : ''}</span>
+        <span class="rule-bar-years">${note}${dur} ${lang==='fr'?'ans':lang==='pt'?'anos':'yrs'}</span>
+      </div>
+      <div class="rule-bar-track">
+        <div class="rule-bar-fill" style="width:0%; background:${party.color};" data-pct="${pct}"></div>
+      </div>`;
+    container.appendChild(w);
+  });
+  // Animate fills
+  setTimeout(() => {
+    container.querySelectorAll('.rule-bar-fill').forEach(bar => {
+      bar.style.width = bar.getAttribute('data-pct') + '%';
+    });
+  }, 200);
+}
+
+// ─── Impact Table ──────────────────────────────
+function buildImpactTable(lang) {
+  const tbody = document.getElementById('impactTableBody');
+  tbody.innerHTML = '';
+  const dims = impactDimensions[lang] || impactDimensions.en;
+  dims.forEach((dim, i) => {
+    const ps  = psScores[i];
+    const psd = psdScores[i];
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td style="color:var(--parchment);font-weight:500;">${dim}</td>
+      <td>
+        <div class="impact-score-bar">
+          <div class="impact-bar-track"><div class="impact-bar-fill" style="width:${ps*10}%;background:#e0343e;"></div></div>
+          <span class="impact-score-num" style="color:#e0343e;">${ps}</span>
+        </div>
+      </td>
+      <td>
+        <div class="impact-score-bar">
+          <div class="impact-bar-track"><div class="impact-bar-fill" style="width:${psd*10}%;background:#ff6600;"></div></div>
+          <span class="impact-score-num" style="color:#ff6600;">${psd}</span>
+        </div>
+      </td>`;
+    tbody.appendChild(row);
+  });
+}
+
+// ─── Update chart labels on lang change ────────
+function updateChartLabels(lang) {
+  const dims = impactDimensions[lang];
+  if (compareChart) { compareChart.data.labels = dims; compareChart.update(); }
+  if (radarPS)  { radarPS.data.labels  = dims; radarPS.update(); }
+  if (radarPSD) { radarPSD.data.labels = dims; radarPSD.update(); }
+  const yrSuffix = lang==='fr'?'ans':lang==='pt'?'anos':'yr';
+  if (yearsChart) {
+    yearsChart.options.scales.x.ticks.callback = v => v + ' ' + yrSuffix;
+    yearsChart.update();
+  }
+  if (donutChart) {
+    const mlabel = lang==='fr'?'mandats':lang==='pt'?'mandatos':'mandates';
+    donutChart.options.plugins.tooltip.callbacks.label = ctx => ` ${ctx.label}: ${ctx.raw} ${mlabel}`;
+    donutChart.update();
+  }
+}
+
+// ─── Init ──────────────────────────────────────
+setLang('en');
+</script>
+</body>
+</html>
